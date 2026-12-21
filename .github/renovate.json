@@ -42,7 +42,18 @@
                 "registry.k8s.io/kube-proxy",
                 "registry.k8s.io/kube-controller-manager",
                 "registry.k8s.io/kube-apiserver"
-            ]
+            ],
+            "dependencyDashboardApproval": true,
+            "automerge": false
+        },
+        {
+            "matchPackageNames": [
+                "siderolabs/talos",
+                "ghcr.io/siderolabs/installer",
+                "ghcr.io/siderolabs/talos"
+            ],
+            "dependencyDashboardApproval": true,
+            "automerge": false
         },
         {
             "matchUpdateTypes": [
