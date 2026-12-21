@@ -100,6 +100,11 @@ mv psi.yaml.tmp psi.yaml
 cat omega.yaml nut.controlplane.yaml > omega.yaml.tmp
 mv omega.yaml.tmp omega.yaml
 
+# Never silently replace the live registry credentials with YAML nulls.
+if ! yq -e '.zot.user and .zot.pass and .zot.user != "" and .zot.pass != ""' secrets.yaml >/dev/null; then
+    echo "Missing Zot credentials in secrets.yaml" >&2
+    exit 1
+fi
 # Pull through zot (jacob.pub); containerd falls back to upstream when it's down.
 ZOT_USER="$(cat secrets.yaml | yq -r .zot.user)" ZOT_PASS="$(cat secrets.yaml | yq -r .zot.pass)" envsubst < registry.yaml.tpl > registry.yaml
 for node in alpha beta gamma delta epsilon chi psi omega; do
